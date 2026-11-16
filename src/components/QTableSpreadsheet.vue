@@ -582,13 +582,20 @@ onUnmounted(() => {
             {{ scope.row.row_index }}
           </template>
           <template v-else-if="column.name !== DUMMY_COLUMN_NAME">
-            <span
-              class="spreadsheet-cell-text"
-              @mouseenter="showTooltipIfTruncated"
-              @mouseleave="hideTooltip"
+            <slot
+              :name="`body-cell-${column.name}`"
+              :row="scope.row"
+              :column="column"
+              :value="getColumnValue(column, scope.row)"
             >
-              {{ getDisplayText(column, scope.row) }}
-            </span>
+              <span
+                class="spreadsheet-cell-text"
+                @mouseenter="showTooltipIfTruncated"
+                @mouseleave="hideTooltip"
+              >
+                {{ getDisplayText(column, scope.row) }}
+              </span>
+            </slot>
           </template>
         </q-td>
       </q-tr>
