@@ -636,7 +636,8 @@ onUnmounted(() => {
   background-color: var(--spreadsheet-row-even-bg, #f3f6f8);
 }
 
-.spreadsheet-header {
+.spreadsheet-header,
+.q-td.col--index {
   text-align: center !important;
   background-color: var(--spreadsheet-header-bg, #455a64);
   color: var(--spreadsheet-header-color, #fff);
