@@ -636,8 +636,7 @@ onUnmounted(() => {
   background-color: var(--spreadsheet-row-even-bg, #f3f6f8);
 }
 
-.spreadsheet-header,
-.q-td.col--index {
+.spreadsheet-header {
   text-align: center !important;
   background-color: var(--spreadsheet-header-bg, #455a64);
   color: var(--spreadsheet-header-color, #fff);
@@ -733,6 +732,9 @@ onUnmounted(() => {
   text-align: right;
   padding-right: 0.75rem;
   z-index: 2;
+  background-color: var(--spreadsheet-header-bg, #455a64);
+  color: var(--spreadsheet-header-color, #fff);
+  border-color: var(--spreadsheet-border-color, #b0bec5);
 }
 
 .q-table-spreadsheet :deep(.q-table thead th.col--index) {
