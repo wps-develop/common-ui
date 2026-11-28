@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends object">
 import {
   computed,
   nextTick,
@@ -18,7 +18,7 @@ import type { QTableSpreadsheetColumn } from "../types/QTableSpreadsheet";
  */
 interface Props {
   /** テーブルに表示する行データ。 */
-  rows: Record<string, unknown>[];
+  rows: T[];
   /** 表示列と、列ごとの絞り込み・幅調整などの設定。 */
   columns: QTableSpreadsheetColumn[];
   /** 行を識別するキー。 */
@@ -179,10 +179,7 @@ const matchesNumberFilter = (value: unknown, filter: string): boolean => {
 };
 
 /** 列の`field`設定を使って行データからセルの値を取得する。 */
-const getColumnValue = (
-  column: QTableSpreadsheetColumn,
-  row: Record<string, unknown>,
-): unknown => {
+const getColumnValue = (column: QTableSpreadsheetColumn, row: T): unknown => {
   const field = column.field;
   if (field === undefined) return undefined;
   if (typeof field === "function") return field(row);
@@ -198,10 +195,7 @@ const getColumnValue = (
 };
 
 /** セルの値に列の書式関数を適用し、表示用文字列を返す。 */
-const getDisplayText = (
-  column: QTableSpreadsheetColumn,
-  row: Record<string, unknown>,
-): string => {
+const getDisplayText = (column: QTableSpreadsheetColumn, row: T): string => {
   const value = getColumnValue(column, row);
   return String(
     column.format ? (column.format(value, row) ?? "") : (value ?? ""),
