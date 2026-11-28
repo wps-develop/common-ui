@@ -710,7 +710,8 @@ onUnmounted(() => {
   cursor: col-resize;
   touch-action: none;
   user-select: none;
-  border-right: 2px solid var(--spreadsheet-resizer-color, #90a4ae);
+  /* border-right: 2px solid var(--spreadsheet-resizer-color, #90a4ae); */
+  border-right: 2px solid var(--spreadsheet-resizer-color, transparent);
 }
 
 .column-resizer:hover {
